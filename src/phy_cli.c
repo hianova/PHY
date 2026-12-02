@@ -1521,13 +1521,31 @@ static int cmd_fir_transcode(int argc, char **argv, bool pack) {
     return 0;
 }
 
+static void print_usage(FILE *fp) {
+    fprintf(fp, "PHY v4.0.0 — Exact Noether, Dual-Unitary, 4-Simplex, Knot Cohomology, "
+                "Z[i] Quantum Scar & Fracton Engine\n");
+    fprintf(fp, "Usage:\n"
+                "  phy --help | -h\n"
+                "  phy selftest [--fail-fast]\n"
+                "  phy hunt <mode> [--seed N] [--trials N] [--out-lean P] [--out-fir P] "
+                "[--out-json P] [--out-arena P]\n"
+                "  phy inspect <p0,p1,...,p15> [--out-lean P] [--out-fir P]\n"
+                "  phy eval-fir <path.fir> | eval-fir6 <path.fir>\n"
+                "  phy fir-pack <in.fir> <out.fir> | fir-unpack <in.fir> <out.fir>\n"
+                "  phy arena-pack <in.bin|in.flwa> <out.flwa> | arena-unpack <in.flwa|in.bin> "
+                "<out.bin>\n"
+                "  phy classify-tetra2 | classify-ame4\n");
+}
+
 int main(int argc, char **argv) {
     if (argc < 2) {
-        fprintf(stderr, "PHY v4.0.0 — Exact Noether, Dual-Unitary, 4-Simplex, Knot Cohomology, "
-                        "Z[i] Quantum Scar & Fracton Engine\n");
-        fprintf(stderr, "Usage: phy <selftest|hunt|inspect|eval-fir|eval-fir6|fir-pack|"
-                        "fir-unpack|arena-pack|arena-unpack|classify-tetra2|classify-ame4> ...\n");
+        print_usage(stderr);
         return 1;
+    }
+    if (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0 ||
+        strcmp(argv[1], "help") == 0) {
+        print_usage(stdout);
+        return 0;
     }
     if (strcmp(argv[1], "selftest") == 0) {
         bool ff = (argc >= 3 && strcmp(argv[2], "--fail-fast") == 0);
