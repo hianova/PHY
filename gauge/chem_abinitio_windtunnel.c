@@ -1460,6 +1460,8 @@ static void add_gamma_elem(int K, int szDaa, int na, int nb, int spin, int i, in
 }
 
 static void init_rdm2_schema(RDM2Schema *sc, int K, int na, int nb) {
+    if (K <= 0) { return; }
+    if (K > MAX_AO) { die_msg("invalid K in init_rdm2_schema"); return; }
     memset(sc, 0, sizeof(*sc));
     sc->K = K;
     sc->na = na;
