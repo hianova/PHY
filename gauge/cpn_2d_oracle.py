@@ -170,7 +170,7 @@ def main() -> int:
             f"(`Best–Fisher` von Mises HB + `2× OR` + `6× SU(2)` Givens) | "
             f"**Equal Work Budget:** `{eq_work:,}` single-lattice sweeps/$\\beta$ "
             f"(`R = {n_rep}`, `L_d = {l_def}` defect slit) | "
-            f"**Formal Companion:** [`FLOW/core/lean/Flow/ProjectiveBundle.lean`](../../FLOW/core/lean/Flow/ProjectiveBundle.lean)"
+            f"**Formal Companion:** [`PHY/gauge/lean/PhyGauge/ProjectiveBundle.lean`](lean/PhyGauge/ProjectiveBundle.lean)"
         ),
         "",
         f"## 1. Continuum Observables, Finite-Volume Ratio & Asymptotic Freedom Scaling ($L = {L}$)",
@@ -193,7 +193,7 @@ def main() -> int:
         "| ---: | :--- | :--- | :--- | :---: | :--- |",
         *md_tau_rows,
         "",
-        "## 3. Structural Takeaways Linked to Lean 4 (`Flow.ProjectiveBundle`)",
+        "## 3. Structural Takeaways Linked to Lean 4 (`PhyGauge.ProjectiveBundle`)",
         "",
         f"1. **Hopf $U(1)$-Bundle & Exact Bogomol'nyi Bound (`Theorems P1–P2`)**: Auxiliary $U(1)$ heatbath + $SU(2) \\subset SU({n_comp})$ Givens updates preserve exact local gauge invariance and unit norm $\\|z_x\\| = 1$ for all $N$, while Berg–Lüscher geometric charge $Q_{{\\text{{geom}}}}$ bounds lattice action strictly from below.",
         f"2. **Corollary 2B on Non-Abelian Moduli (`bare_bp_inst`)**: Direct Belavin–Polyakov $SU(2)$ instanton proposals face ultraviolet component mismatch across thermal backgrounds, collapsing instanton acceptance below `1%` at $\\beta \\ge 0.65$.",

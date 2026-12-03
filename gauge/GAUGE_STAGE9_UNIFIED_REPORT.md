@@ -2,7 +2,7 @@
 
 Generated from [`build/unified_sm_bench.json`](build/unified_sm_bench.json) via [`unified_sm_windtunnel.c`](unified_sm_windtunnel.c) and audited against [`unified_sm_oracle.py`](unified_sm_oracle.py).
 
-## 1. Startup Algebraic, Anomaly & Topological Checks (`Flow.UnifiedBundle`)
+## 1. Startup Algebraic, Anomaly & Topological Checks (`PhyGauge.UnifiedBundle`)
 
 | Check | Theorem Link | Measured Residual / Result |
 | :--- | :--- | :--- |

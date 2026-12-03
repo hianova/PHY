@@ -228,7 +228,7 @@ def main() -> int:
         "",
         "Generated from [`build/fermion_2d_bench.json`](build/fermion_2d_bench.json) via [`fermion_2d_windtunnel.c`](fermion_2d_windtunnel.c) and audited against [`fermion_2d_oracle.py`](fermion_2d_oracle.py).",
         "",
-        "## 1. Startup Mathematical & Algebraic Self-Tests (`Flow.FermionBundle`)",
+        "## 1. Startup Mathematical & Algebraic Self-Tests (`PhyGauge.FermionBundle`)",
         "",
         "| Check | Theorem Link | Measured Residual / Value |",
         "| :--- | :--- | :--- |",

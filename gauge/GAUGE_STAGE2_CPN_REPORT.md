@@ -1,6 +1,6 @@
 # Stage 2 Report — 2D $CP^{20}$ ($N = 21$) Nonlinear $\sigma$ Model Equal-Work Topological Unfreezing
 
-> **Lattice:** `L = 32` (`V = 1024` sites) Periodic Torus | **Target:** $CP^{20}$ ($N = 21$) with Exact Auxiliary $U(1)$ (`Best–Fisher` von Mises HB + `2× OR` + `6× SU(2)` Givens) | **Equal Work Budget:** `30,000` single-lattice sweeps/$\beta$ (`R = 12`, `L_d = 8` defect slit) | **Formal Companion:** [`FLOW/core/lean/Flow/ProjectiveBundle.lean`](../../FLOW/core/lean/Flow/ProjectiveBundle.lean)
+> **Lattice:** `L = 32` (`V = 1024` sites) Periodic Torus | **Target:** $CP^{20}$ ($N = 21$) with Exact Auxiliary $U(1)$ (`Best–Fisher` von Mises HB + `2× OR` + `6× SU(2)` Givens) | **Equal Work Budget:** `30,000` single-lattice sweeps/$\beta$ (`R = 12`, `L_d = 8` defect slit) | **Formal Companion:** [`PHY/gauge/lean/PhyGauge/ProjectiveBundle.lean`](lean/PhyGauge/ProjectiveBundle.lean)
 
 ## 1. Continuum Observables, Finite-Volume Ratio & Asymptotic Freedom Scaling ($L = 32$)
 
@@ -22,7 +22,7 @@ Leading large-$N$ asymptotics predict $\chi_t \xi_G^2 \approx \frac{1}{2\pi N} =
 | `0.70` | `1231.2` (`13` trans) | `2099.3` (`acc=0.0000%`) | **`135.6`** (`726` trans, `swap min=41.5%`, `mean=45.1%`) | **`9.08×`** | `1.00, 0.87, 0.74, 0.63, 0.53, 0.44, 0.36, 0.29, 0.22, 0.15, 0.08, 0.00` |
 | `0.73` | `1301.5` (`5` trans) | `515.9` (`acc=0.0000%`) | **`261.6`** (`431` trans, `swap min=39.9%`, `mean=43.8%`) | **`4.97×`** | `1.00, 0.86, 0.73, 0.62, 0.51, 0.41, 0.34, 0.27, 0.21, 0.14, 0.07, 0.00` |
 
-## 3. Structural Takeaways Linked to Lean 4 (`Flow.ProjectiveBundle`)
+## 3. Structural Takeaways Linked to Lean 4 (`PhyGauge.ProjectiveBundle`)
 
 1. **Hopf $U(1)$-Bundle & Exact Bogomol'nyi Bound (`Theorems P1–P2`)**: Auxiliary $U(1)$ heatbath + $SU(2) \subset SU(21)$ Givens updates preserve exact local gauge invariance and unit norm $\|z_x\| = 1$ for all $N$, while Berg–Lüscher geometric charge $Q_{\text{geom}}$ bounds lattice action strictly from below.
 2. **Corollary 2B on Non-Abelian Moduli (`bare_bp_inst`)**: Direct Belavin–Polyakov $SU(2)$ instanton proposals face ultraviolet component mismatch across thermal backgrounds, collapsing instanton acceptance below `1%` at $\beta \ge 0.65$.

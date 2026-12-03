@@ -156,7 +156,7 @@ def main() -> int:
     md = [
         "# Stage 1 Report — 2D Compact $U(1)$ Lattice Gauge Theory & Symbiotic `FLOW` Breaking Topological Freezing",
         "",
-        f"> **Lattice:** `L = {L}` (`V = {vol}` sites) Periodic Torus | **Sweeps:** `{n_therm:,}` therm + `{n_meas:,}` meas (step size frozen post-therm for exact detailed balance) | **Formal Companion:** [`FLOW/core/lean/Flow/GaugeBundle.lean`](../../FLOW/core/lean/Flow/GaugeBundle.lean)",
+        f"> **Lattice:** `L = {L}` (`V = {vol}` sites) Periodic Torus | **Sweeps:** `{n_therm:,}` therm + `{n_meas:,}` meas (step size frozen post-therm for exact detailed balance) | **Formal Companion:** [`PHY/gauge/lean/PhyGauge/GaugeBundle.lean`](lean/PhyGauge/GaugeBundle.lean)",
         "",
         "## 1. Unbiased Equilibrium Verification vs Exact Finite-Volume Bessel Character Expansion",
         "",
@@ -170,7 +170,7 @@ def main() -> int:
         "| ---: | :--- | :--- | :--- |",
         *md_rows_tau,
         "",
-        "## 3. Structural Takeaways Linked to Lean 4 (`Flow.GaugeBundle`)",
+        "## 3. Structural Takeaways Linked to Lean 4 (`PhyGauge.GaugeBundle`)",
         "",
         "1. **Real-Physics Theorem 1 (`luscher_admissibility_preserves_topoCharge`, `luscher_iter_flow_frozen`)**: Smooth local flows (`local_metro_or`) preserve Lüscher plaquette admissibility at high $\\beta$, causing topological sector lock-in (`FROZEN` or soaring $\\tau_{\\text{int}}(Q)$).",
         "2. **Real-Physics Theorem 2 & UV Penalty (`bare_vs_harmonic_uv_penalty`)**: Bare local $Q = +1$ instantons concentrate curvature onto a $2\\times 2$ core and pay an exact $L^2 / 4 = 64\\times$ quadratic UV action penalty (`Theorem G4C`), driving acceptance toward $0$ at $\\beta \\ge 6$.",

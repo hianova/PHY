@@ -2,7 +2,7 @@
 
 Generated from [`build/su3_4d_bench.json`](build/su3_4d_bench.json) via [`su3_4d_windtunnel.c`](su3_4d_windtunnel.c) and audited against [`su3_4d_oracle.py`](su3_4d_oracle.py).
 
-## 1. Startup Mathematical & Algebraic Self-Tests (`Flow.ColorGaugeBundle`)
+## 1. Startup Mathematical & Algebraic Self-Tests (`PhyGauge.ColorGaugeBundle`)
 
 | Check | Theorem Link | Measured Residual / Comparison |
 | :--- | :--- | :--- |

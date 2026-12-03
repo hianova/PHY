@@ -1,5 +1,5 @@
 /* cpn_2d_windtunnel.c — 2D CP^{20} (N=21) Nonlinear Sigma Model Equal-Work Wind Tunnel
- * Tests Theorems P1–P4 from `Flow.ProjectiveBundle` across beta in {0.60, 0.65, 0.70, 0.73}:
+ * Tests Theorems P1–P4 from `PhyGauge.ProjectiveBundle` across beta in {0.60, 0.65, 0.70, 0.73}:
  *   1. local_or_metro      (R=1,  30,000 measurement sweeps)
  *   2. bare_bp_inst        (R=1,  30,000 measurement sweeps + 1 BP SU(2) instanton proposal/sweep)
  *   3. symbiotic_ptbc_2jet (R=12 replicas, 2,500 PTBC sweeps = 30,000 equal replica-sweeps, Fisher 2-Jet ladder)

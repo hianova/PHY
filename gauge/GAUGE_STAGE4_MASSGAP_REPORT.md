@@ -1,6 +1,6 @@
 # Stage 4 Report — 4D Pure $SU(2)$ Glueball $0^{++}$ Mass Gap & Direct Lattice Osterwalder–Schrader Positivity
 
-> **Formal Companion:** [`FLOW/core/lean/Flow/ConstructiveQFT.lean`](../../FLOW/core/lean/Flow/ConstructiveQFT.lean) (`Theorems Q1–Q5`: OS reflection positivity, transfer Gram positivity, Hankel log-convexity, area law & variational GEVP bounds) | **Lattice:** `$12 \times 10^3$`, `6,000` sweeps (`3,000` meas = `36,000` source time-slices/$\beta$), 3D APE `smear_levels = [0, 2, 5, 10]` (temporal links untouched) | `20`-block jackknife
+> **Formal Companion:** [`PHY/gauge/lean/PhyGauge/ConstructiveQFT.lean`](lean/PhyGauge/ConstructiveQFT.lean) (`Theorems Q1–Q5`: OS reflection positivity, transfer Gram positivity, Hankel log-convexity, area law & variational GEVP bounds) | **Lattice:** `$12 \times 10^3$`, `6,000` sweeps (`3,000` meas = `36,000` source time-slices/$\beta$), 3D APE `smear_levels = [0, 2, 5, 10]` (temporal links untouched) | `20`-block jackknife
 
 ## 1. $0^{++}$ Scalar Glueball Mass Gap Spectrum & Continuum Ratio $m_{0^{++}} / \sqrt{\sigma}$
 
@@ -20,7 +20,7 @@ Static quark string tension $a\sqrt{\sigma}$ is extracted from $3\text{D}$-smear
 | `2.40` | `5.05e-08` (`> 0`) | `6.20e-06`, `4.43e-07`, `2.40e-08`, `1.16e-09` | `5.311e-07` → `1.634e-07` → `6.286e-08` | `1.2499` |
 | `2.50` | `2.59e-08` (`> 0`) | `3.62e-06`, `3.09e-07`, `2.62e-08`, `5.96e-10` | `1.141e-07` → `4.036e-08` → `1.992e-08` | `1.3953` |
 
-## 3. Structural Takeaways Linked to Lean 4 (`Flow.ConstructiveQFT`)
+## 3. Structural Takeaways Linked to Lean 4 (`PhyGauge.ConstructiveQFT`)
 
 1. **Osterwalder–Schrader Time-Slice Positivity (`Theorem Q1`)**: Preserving temporal links untouched under 3D APE smearing yields positive $C(0)$ eigenvalues (`> 0`) and cleanly positive leading transfer-matrix eigenvalues in $C(1)$ across all couplings.
 2. **Variational Rayleigh–Ritz Contraction (`Theorems Q2C & Q4`)**: Every multi-smearing GEVP strictly improves upon unsmeared raw operators ($am_{\text{gevp}}(0\to 1) < am_{\text{raw}}(0\to 1)$) and descends monotonically ($am_{\text{gevp}}(1\to 2) \le am_{\text{gevp}}(0\to 1)$) with convex Hankel decay $C(0)C(2)/C(1)^2 \gtrsim 1$.

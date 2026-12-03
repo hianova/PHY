@@ -1,5 +1,5 @@
 /* su2_4d_windtunnel.c — 4D Pure SU(2) Yang-Mills Wind Tunnel (Theorems Y1–Y5)
- * Tests Theorems Y1–Y5 from `Flow.YangMillsBundle`:
+ * Tests Theorems Y1–Y5 from `PhyGauge.YangMillsBundle`:
  *   - 6 Startup Mathematical & Physics Self-Tests (4D gauge invariance, Z_2 center flip, OR exactness,
  *     fast 4D defect-wall @swap, Creutz-Kennedy-Pendleton exactness vs I_2/I_1, BPST Q_cool = +-1 + roundtrip)
  *   - Experiment 1 (4 x 12^3, beta in {2.15, 2.25, 2.30, 2.35, 2.45}):
@@ -86,7 +86,7 @@ static inline int rng_below(rng_t *r, int bound) {
     return (int)(((uint64_t)(uint32_t)rng_u64(r) * (uint64_t)(uint32_t)bound) >> 32);
 }
 
-/* --- SU(2) Quaternions matching Flow.YangMillsBundle --- */
+/* --- SU(2) Quaternions matching PhyGauge.YangMillsBundle --- */
 typedef struct {
     double w, x, y, z;
 } quat_t;
