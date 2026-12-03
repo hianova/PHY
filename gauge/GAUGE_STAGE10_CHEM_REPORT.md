@@ -1,6 +1,6 @@
-# Stage 10 Report: First-Principles Certified Quantum Chemistry (`Flow.MolecularBundle`)
+# Stage 10 Report: First-Principles Certified Quantum Chemistry (`MolecularBundle`)
 
-**Theorems Certified:** `Flow.MolecularBundle.M1–M5` (22 Lean 4 theorems, 0 `sorryAx`) + Independent McMurchie–Davidson/`numpy` Oracle (`< 1e-10` Ha)
+**Theorems Certified:** `MolecularBundle.M1–M5` (22 Lean 4 theorems, 0 `sorryAx`) + Independent McMurchie–Davidson/`numpy` Oracle (`< 1e-10` Ha)
 
 ## 1. Startup Self-Tests (`Theorems M1–M5`)
 - **JW CAR (`M=6`, 64 states):** `0.00e+00`, Particle-Number Cons `0.00e+00`, 2-Body Antisym `0.00e+00`

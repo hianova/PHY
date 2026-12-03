@@ -1,6 +1,6 @@
 # Stage 5 Report — Certified Lattice Yang–Mills Bootstrap & Exact Renormalization Group
 
-> **Formal Companion:** [`FLOW/core/lean/Flow/LatticeBootstrap.lean`](../../FLOW/core/lean/Flow/LatticeBootstrap.lean) (`Theorems B1–B5`: exact SD moment reductions, certified dual SOS rational certificates, GWW $\lambda_c = 2$ necessity, 4D quaternionic SD/Gram bounds, block-spin & Migdal–Kadanoff RG)
+> **Formal Companion:** [`PHY/gauge/lean/PhyGauge/LatticeBootstrap.lean`](lean/PhyGauge/LatticeBootstrap.lean) (`Theorems B1–B5`: exact SD moment reductions, certified dual SOS rational certificates, GWW $\lambda_c = 2$ necessity, 4D quaternionic SD/Gram bounds, block-spin & Migdal–Kadanoff RG)
 
 ## 1. Certified Exact-Rational Dual SOS Bootstrap (`Theorems B1 & B5`)
 

@@ -1,5 +1,5 @@
 /* su3_4d_windtunnel.c — 4D Pure SU(3) Color Yang-Mills Wind Tunnel (Theorems C1–C5)
- * Tests Theorems C1–C5 from `Flow.ColorGaugeBundle`:
+ * Tests Theorems C1–C5 from `PhyGauge.ColorGaugeBundle`:
  *   - 6 Startup Mathematical & Physics Self-Tests:
  *       1. Infinite-Z^4 SU(3) gauge invariance (|U†U - I| < 1e-13, |det U - 1| < 1e-13, dP < 1e-13)
  *       2. Eisenstein Z_3 center twist invariance (dS < 1e-10, L' = omega*L, adjoint L_8 invariant)
@@ -104,7 +104,7 @@ static inline int rng_below(rng_t *r, int bound) {
     return (int)(((uint64_t)(uint32_t)rng_u64(r) * (uint64_t)(uint32_t)bound) >> 32);
 }
 
-/* --- Complex & SU(3) / SU(2) Algebra matching Flow.ColorGaugeBundle --- */
+/* --- Complex & SU(3) / SU(2) Algebra matching PhyGauge.ColorGaugeBundle --- */
 typedef struct {
     double re, im;
 } cpx_t;
@@ -327,7 +327,7 @@ static void su3_project_gs(su3_t *u) {
     u->e[2][2] = c_conj(c_sub(c_mul(u->e[0][0], u->e[1][1]), c_mul(u->e[0][1], u->e[1][0])));
 }
 
-/* Subblock projection matching `subblockQuat` & `embedQuat` in `Flow.ColorGaugeBundle` */
+/* Subblock projection matching `subblockQuat` & `embedQuat` in `PhyGauge.ColorGaugeBundle` */
 static inline quat_t su3_extract_subblock(const su3_t *w, int a, int b) {
     quat_t v = {
         w->e[a][a].re + w->e[b][b].re,

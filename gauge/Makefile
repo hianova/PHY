@@ -9,6 +9,13 @@ PYTHON ?= python3
 
 CFLAGS := -std=c17 -O3 -Wall -Wextra -Werror -Wpedantic -Wconversion
 BUILD := build
+LEAN_BIN ?= $(or $(shell command -v lean 2>/dev/null),$(HOME)/.elan/bin/lean)
+LEANCHECKER ?= $(or $(shell command -v leanchecker 2>/dev/null),$(HOME)/.elan/bin/leanchecker)
+FLOW_DIR := ../../FLOW
+FLOW_OLEAN := $(FLOW_DIR)/build/lean/Flow.olean
+LEAN_BUILD := $(BUILD)/lean
+PHYGAUGE_MODS := GaugeBundle ProjectiveBundle YangMillsBundle ConstructiveQFT LatticeBootstrap ColorGaugeBundle FermionBundle GravityBundle NullConeBundle UnifiedBundle
+PHYGAUGE_OLEANS := $(patsubst %,$(LEAN_BUILD)/PhyGauge/%.olean,$(PHYGAUGE_MODS))
 
 # Stage 1: 2D Compact U(1)
 BIN_U1     := $(BUILD)/u1_2d_windtunnel
@@ -64,7 +71,7 @@ REPORT_CHEM := GAUGE_STAGE10_CHEM_REPORT.md
 BIN_NC      := $(BUILD)/null_cone_windtunnel
 BENCH_NC    := $(BUILD)/null_cone_bench.json
 
-.PHONY: all stage1 stage2 stage3 stage4 stage5 stage6 stage7 stage8 stage9 stage10 stage11 compile run verify compile-cpn run-cpn verify-cpn compile-su2 run-su2 verify-su2 compile-mg run-mg verify-mg compile-bs run-bs verify-bs compile-su3 run-su3 verify-su3 compile-ferm run-ferm verify-ferm compile-grav run-grav verify-grav compile-unif run-unif verify-unif compile-chem run-chem verify-chem compile-nc run-nc clean
+.PHONY: all stage1 stage2 stage3 stage4 stage5 stage6 stage7 stage8 stage9 stage10 stage11 lean compile run verify compile-cpn run-cpn verify-cpn compile-su2 run-su2 verify-su2 compile-mg run-mg verify-mg compile-bs run-bs verify-bs compile-su3 run-su3 verify-su3 compile-ferm run-ferm verify-ferm compile-grav run-grav verify-grav compile-unif run-unif verify-unif compile-chem run-chem verify-chem compile-nc run-nc clean
 
 all: stage1 stage2 stage3 stage4 stage5 stage6 stage7 stage8 stage9 stage10 stage11
 
@@ -210,6 +217,66 @@ compile-nc: $(BIN_NC)
 
 run-nc: $(BIN_NC)
 	./$(BIN_NC) --json $(BENCH_NC)
+
+$(FLOW_OLEAN):
+	$(MAKE) -C $(FLOW_DIR) lean
+
+$(LEAN_BUILD)/PhyGauge/GaugeBundle.olean: lean/PhyGauge/GaugeBundle.lean $(FLOW_OLEAN)
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge/ProjectiveBundle.olean: lean/PhyGauge/ProjectiveBundle.lean $(LEAN_BUILD)/PhyGauge/GaugeBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge/YangMillsBundle.olean: lean/PhyGauge/YangMillsBundle.lean $(LEAN_BUILD)/PhyGauge/ProjectiveBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge/ConstructiveQFT.olean: lean/PhyGauge/ConstructiveQFT.lean $(LEAN_BUILD)/PhyGauge/YangMillsBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge/LatticeBootstrap.olean: lean/PhyGauge/LatticeBootstrap.lean $(LEAN_BUILD)/PhyGauge/ConstructiveQFT.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge/ColorGaugeBundle.olean: lean/PhyGauge/ColorGaugeBundle.lean $(LEAN_BUILD)/PhyGauge/YangMillsBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge/FermionBundle.olean: lean/PhyGauge/FermionBundle.lean $(LEAN_BUILD)/PhyGauge/ColorGaugeBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge/GravityBundle.olean: lean/PhyGauge/GravityBundle.lean $(LEAN_BUILD)/PhyGauge/FermionBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge/NullConeBundle.olean: lean/PhyGauge/NullConeBundle.lean $(LEAN_BUILD)/PhyGauge/ConstructiveQFT.olean $(LEAN_BUILD)/PhyGauge/GravityBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge/UnifiedBundle.olean: lean/PhyGauge/UnifiedBundle.lean $(LEAN_BUILD)/PhyGauge/GravityBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+$(LEAN_BUILD)/PhyGauge.olean: lean/PhyGauge.lean $(PHYGAUGE_OLEANS)
+	@mkdir -p $(LEAN_BUILD)
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
+lean: $(LEAN_BUILD)/PhyGauge.olean
+	@if grep -rnE '\b(sorry|native_decide)\b' lean/PhyGauge lean/PhyGauge.lean; then \
+		echo "ERROR: sorry/native_decide detected in PhyGauge"; exit 1; \
+	fi
+	@if grep -rnE '^\s*axiom\s' lean/PhyGauge lean/PhyGauge.lean; then \
+		echo "ERROR: axiom detected in PhyGauge"; exit 1; \
+	fi
+	@for m in $(PHYGAUGE_MODS); do \
+		LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEANCHECKER) PhyGauge.$$m || exit 1; \
+	done
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_DIR)/build/lean $(LEANCHECKER) PhyGauge
+	@echo "[PhyGauge] PASS: 11 modules built (-DwarningAsError=true) & leanchecker verified (0 sorry/axiom/native_decide)"
 
 clean:
 	rm -rf $(BUILD)

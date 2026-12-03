@@ -1,5 +1,5 @@
 /* su2_4d_bootstrap_sd.c — 4D Pure SU(2) Exact Schwinger-Dyson, OS Reflection Positivity & 7-Staple Gram Probe
- * Tests `Flow.LatticeBootstrap` Theorems B2 & B3 directly on 4D pure SU(2) Monte Carlo ensembles:
+ * Tests `PhyGauge.LatticeBootstrap` Theorems B2 & B3 directly on 4D pure SU(2) Monte Carlo ensembles:
  *   - Exact 4D Schwinger-Dyson loop identity: 3*u_P == beta * [(1 - u_{P^2}) + (w_{1x2} - u_copl2) + 4*(w_chair - u_orth2)]
  *   - Exact quaternionic field-strength sum-of-squares: (1 - u_{P^2}) + (w_{1x2} - u_copl2) + 4*(w_chair - u_orth2) == |sum_s F_s|^2 / 6
  *   - Exact resultant staple norm-squared identity: R_l^2 == 6 + 6*w_{1x2} + 24*w_chair
@@ -70,7 +70,7 @@ static inline double rng_pos_u01(rng_t *r) {
     return ((double)(rng_u64(r) >> 11) + 0.5) * 0x1.0p-53;
 }
 
-/* --- SU(2) Quaternions matching Flow.YangMillsBundle --- */
+/* --- SU(2) Quaternions matching PhyGauge.YangMillsBundle --- */
 typedef struct {
     double w, x, y, z;
 } quat_t;

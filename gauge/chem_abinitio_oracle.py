@@ -456,8 +456,8 @@ def main():
 
     # Emit Markdown audit report
     lines = [
-        "# Stage 10 Report: First-Principles Certified Quantum Chemistry (`Flow.MolecularBundle`)\n",
-        "**Theorems Certified:** `Flow.MolecularBundle.M1–M5` (22 Lean 4 theorems, 0 `sorryAx`) + Independent McMurchie–Davidson/`numpy` Oracle (`< 1e-10` Ha)\n",
+        "# Stage 10 Report: First-Principles Certified Quantum Chemistry (`MolecularBundle`)\n",
+        "**Theorems Certified:** `MolecularBundle.M1–M5` (22 Lean 4 theorems, 0 `sorryAx`) + Independent McMurchie–Davidson/`numpy` Oracle (`< 1e-10` Ha)\n",
         "## 1. Startup Self-Tests (`Theorems M1–M5`)",
         f"- **JW CAR (`M=6`, 64 states):** `{st['jw_car_err']:.2e}`, Particle-Number Cons `{st['n_cons_err']:.2e}`, 2-Body Antisym `{st['two_body_asym_err']:.2e}`",
         f"- **H2O 8-Fold ERI Symmetry & Schwarz (`2,401` quartets):** `sym_err = {st['h2o_eri_sym_err']:.2e}`, `cs_max_viol = {st['h2o_cs_max_viol']:.2e}`",

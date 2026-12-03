@@ -126,7 +126,7 @@ def main() -> int:
         "# Stage 4 Report — 4D Pure $SU(2)$ Glueball $0^{++}$ Mass Gap & Direct Lattice Osterwalder–Schrader Positivity",
         "",
         (
-            f"> **Formal Companion:** [`FLOW/core/lean/Flow/ConstructiveQFT.lean`](../../FLOW/core/lean/Flow/ConstructiveQFT.lean) "
+            f"> **Formal Companion:** [`PHY/gauge/lean/PhyGauge/ConstructiveQFT.lean`](lean/PhyGauge/ConstructiveQFT.lean) "
             f"(`Theorems Q1–Q5`: OS reflection positivity, transfer Gram positivity, Hankel log-convexity, area law & variational GEVP bounds) | "
             f"**Lattice:** `${nt} \\times {ns}^3$`, `{n_sweeps:,}` sweeps (`{n_meas:,}` meas = `{n_meas * nt:,}` source time-slices/$\\beta$), "
             f"3D APE `smear_levels = [0, 2, 5, 10]` (temporal links untouched) | `20`-block jackknife"
@@ -146,7 +146,7 @@ def main() -> int:
         "| ---: | ---: | :--- | :--- | ---: |",
         *md_os_rows,
         "",
-        "## 3. Structural Takeaways Linked to Lean 4 (`Flow.ConstructiveQFT`)",
+        "## 3. Structural Takeaways Linked to Lean 4 (`PhyGauge.ConstructiveQFT`)",
         "",
         "1. **Osterwalder–Schrader Time-Slice Positivity (`Theorem Q1`)**: Preserving temporal links untouched under 3D APE smearing yields positive $C(0)$ eigenvalues (`> 0`) and cleanly positive leading transfer-matrix eigenvalues in $C(1)$ across all couplings.",
         "2. **Variational Rayleigh–Ritz Contraction (`Theorems Q2C & Q4`)**: Every multi-smearing GEVP strictly improves upon unsmeared raw operators ($am_{\\text{gevp}}(0\\to 1) < am_{\\text{raw}}(0\\to 1)$) and descends monotonically ($am_{\\text{gevp}}(1\\to 2) \\le am_{\\text{gevp}}(0\\to 1)$) with convex Hankel decay $C(0)C(2)/C(1)^2 \\gtrsim 1$.",

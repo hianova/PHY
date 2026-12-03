@@ -250,7 +250,7 @@ def main() -> int:
     md: list[str] = [
         "# Stage 8 Report: Discrete Quantum Gravity & Holographic AME Duality (`Theorems H1–H5`)\n",
         "Generated from [`build/gravity_holo_bench.json`](build/gravity_holo_bench.json) via [`gravity_holo_windtunnel.c`](gravity_holo_windtunnel.c) and audited against [`gravity_holo_oracle.py`](gravity_holo_oracle.py).\n",
-        "## 1. Startup Algebraic, Topological & Holographic Self-Tests (`Flow.GravityBundle`)\n",
+        "## 1. Startup Algebraic, Topological & Holographic Self-Tests (`PhyGauge.GravityBundle`)\n",
         "| Check | Theorem Link | Measured Residual / Value |",
         "| :--- | :--- | :--- |",
         f"| `PHY v4.0.0` Nonlinear `AME(4,8)` 3-Bipartition Unitarity & Purity | `Theorem H2` | 3/3 bijections exact (`max‖U†U-I‖ = 0.00e+00`), `Tr(ρ²) = {st['ame_pur']:.6f} = 1/64` |",

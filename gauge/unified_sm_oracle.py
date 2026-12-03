@@ -140,7 +140,7 @@ def main() -> int:
     md: list[str] = [
         "# Stage 9 Report: Complete Physics — SM Unification, 4D $SU(2)$-Higgs & Regge–Maxwell Gravity (`Theorems U1–U5`)\n",
         "Generated from [`build/unified_sm_bench.json`](build/unified_sm_bench.json) via [`unified_sm_windtunnel.c`](unified_sm_windtunnel.c) and audited against [`unified_sm_oracle.py`](unified_sm_oracle.py).\n",
-        "## 1. Startup Algebraic, Anomaly & Topological Checks (`Flow.UnifiedBundle`)\n",
+        "## 1. Startup Algebraic, Anomaly & Topological Checks (`PhyGauge.UnifiedBundle`)\n",
         "| Check | Theorem Link | Measured Residual / Result |",
         "| :--- | :--- | :--- |",
         f"| 1-Gen SM Anomaly Cancellation & Hypercharge Uniqueness | `Theorem U1` | 4/4 anomalies = `0`, Witten `4%2=0`, brute-force unique `{st['uniq_total']}` solutions (`0` counterexamples) |",

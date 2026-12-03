@@ -1,6 +1,6 @@
 /*
  * PHY Stage 8: Discrete Regge Gravity, Nonlinear AME(4,8) Holography,
- * Quantum Extremal Surfaces & Black Hole Page Curve (Flow.GravityBundle H1-H5)
+ * Quantum Extremal Surfaces & Black Hole Page Curve (PhyGauge.GravityBundle H1-H5)
  *
  * Strictly self-contained C17 + POSIX pthreads + libm.
  */

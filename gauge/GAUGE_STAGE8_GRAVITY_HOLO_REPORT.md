@@ -2,7 +2,7 @@
 
 Generated from [`build/gravity_holo_bench.json`](build/gravity_holo_bench.json) via [`gravity_holo_windtunnel.c`](gravity_holo_windtunnel.c) and audited against [`gravity_holo_oracle.py`](gravity_holo_oracle.py).
 
-## 1. Startup Algebraic, Topological & Holographic Self-Tests (`Flow.GravityBundle`)
+## 1. Startup Algebraic, Topological & Holographic Self-Tests (`PhyGauge.GravityBundle`)
 
 | Check | Theorem Link | Measured Residual / Value |
 | :--- | :--- | :--- |

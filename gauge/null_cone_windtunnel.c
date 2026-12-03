@@ -1,5 +1,5 @@
 /* Stage 11: Null-Cone Algebraic Gravity & Holographic Falsification Wind Tunnel
- * Native C17 verification companion to FLOW (`Flow.NullConeBundle`) for arXiv:2611.34924:
+ * Native C17 verification companion to FLOW (`PhyGauge.NullConeBundle`) for arXiv:2611.34924:
  *   N1: Canonical SL(2, Q) symplectic invariance, antisymmetry & Jacobi identity (exact int64 ratios)
  *   N2: 8x8 Gaussian 2-Jet wavefunction Gram Cholesky PD + indefinite conformal ghost witness
  *   N3: Finite-G_N nonperturbative path integral quadrature vs. g=0 log divergence & g<0 poles

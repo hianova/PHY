@@ -1,5 +1,5 @@
 /* su2_4d_massgap.c — 4D Pure SU(2) Glueball 0++ Mass Gap & Direct OS Reflection Positivity Wind Tunnel
- * Tests Constructive QFT Theorems Q1–Q5 from `Flow.ConstructiveQFT` across beta in {2.30, 2.40, 2.50}:
+ * Tests Constructive QFT Theorems Q1–Q5 from `PhyGauge.ConstructiveQFT` across beta in {2.30, 2.40, 2.50}:
  *   - Strictly time-slice-local 3D APE smearing (`smear_levels = {0, 2, 5, 10}`, temporal links untouched -> exact OS positivity)
  *   - 4 x 4 GEVP variational extraction of 0++ scalar glueball mass gap + 20-block jackknife cosh effective masses
  *   - Direct lattice check of C(0), C(1) positive eigenvalues (Theorem Q1) & Hankel log-convexity (Theorem Q2C)
@@ -74,7 +74,7 @@ static inline double rng_pos_u01(rng_t *r) {
     return ((double)(rng_u64(r) >> 11) + 0.5) * 0x1.0p-53;
 }
 
-/* --- SU(2) Quaternions matching Flow.YangMillsBundle --- */
+/* --- SU(2) Quaternions matching PhyGauge.YangMillsBundle --- */
 typedef struct {
     double w, x, y, z;
 } quat_t;

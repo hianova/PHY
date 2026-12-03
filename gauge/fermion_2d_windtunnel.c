@@ -1,5 +1,5 @@
 /* fermion_2d_windtunnel.c — 2D/4D Lattice Fermions, Atiyah-Singer Index & Sign Problem (Theorems F1–F5)
- * Tests Theorems F1–F5 from `Flow.FermionBundle`:
+ * Tests Theorems F1–F5 from `PhyGauge.FermionBundle`:
  *   - 6 Startup Mathematical & Algebraic Self-Tests:
  *       1. Exact n=6 (64-dim) Fock-space Jordan-Wigner CAR, Pauli exclusion & number idempotence
  *       2. 2D/4D Euclidean Clifford algebra + 2D Wilson gamma_5-Hermiticity & U(1) gauge covariance

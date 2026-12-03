@@ -1,7 +1,7 @@
 /*
  * PHY Stage 9: Unified Physics — SM Anomaly Quantization, GUT SU(5)/SO(10) RG Unification,
  * 4D SU(2)-Higgs Electroweak Fradkin-Shenker Phase Transition & Coupled 2D Regge-Maxwell Monopoles
- * (Flow.UnifiedBundle Theorems U1-U5)
+ * (PhyGauge.UnifiedBundle Theorems U1-U5)
  *
  * Strictly self-contained C17 + POSIX pthreads + libm.
  */

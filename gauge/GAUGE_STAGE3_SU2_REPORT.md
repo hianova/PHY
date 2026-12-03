@@ -1,6 +1,6 @@
 # Stage 3 Report — 4D Pure $SU(2)$ Yang–Mills Theory (Finite-$T$ $\mathbb{Z}_2$ Center & Confined $10^4$ Topology)
 
-> **Formal Companion:** [`FLOW/core/lean/Flow/YangMillsBundle.lean`](../../FLOW/core/lean/Flow/YangMillsBundle.lean) (`Theorems Y1–Y5`, infinite-$\mathbb{Z}^4$ quaternionic rigidity) | **Updates:** Creutz–Kennedy–Pendleton Exact Heatbath + $2\times$ Checkerboard Over-Relaxation + Symbiotic $\mathbb{Z}_2$ Center / 4D Defect-Wall Fisher `2-Jet` PTBC (`L_d = 2`, `R = 8`, `eq_work = 2,400`)
+> **Formal Companion:** [`PHY/gauge/lean/PhyGauge/YangMillsBundle.lean`](lean/PhyGauge/YangMillsBundle.lean) (`Theorems Y1–Y5`, infinite-$\mathbb{Z}^4$ quaternionic rigidity) | **Updates:** Creutz–Kennedy–Pendleton Exact Heatbath + $2\times$ Checkerboard Over-Relaxation + Symbiotic $\mathbb{Z}_2$ Center / 4D Defect-Wall Fisher `2-Jet` PTBC (`L_d = 2`, `R = 8`, `eq_work = 2,400`)
 
 ## 1. Experiment 1: 4D Thermal $\mathbb{Z}_2$ Deconfinement & Vacuum Unfreezing ($V = 4 \times 12^3$)
 
@@ -34,7 +34,7 @@ Note: small $2 \times 2$ Creutz ratios include perturbative $O(1/R)$ Coulomb con
 | `2.45` | `0.000072 ± 0.000012` | `0.192` (`0.262`) | `4.0` (`190` trans) | `0.0000%` (`τ=7.1`) | `14.6` (`164` trans, `swap min=41.7%`, `mean=45.1%`) | `1.00, 0.82, 0.65, 0.50, 0.38, 0.25, 0.12, 0.00` |
 | `2.52` | `0.000031 ± 0.000006` | `0.164` (`0.230`) | `7.9` (`88` trans) | `0.0000%` (`τ=10.5`) | `19.6` (`82` trans, `swap min=39.0%`, `mean=44.3%`) | `1.00, 0.81, 0.65, 0.50, 0.36, 0.25, 0.12, 0.00` |
 
-## 4. Structural Takeaways Linked to Lean 4 (`Flow.YangMillsBundle`)
+## 4. Structural Takeaways Linked to Lean 4 (`PhyGauge.YangMillsBundle`)
 
 1. **Infinite-$\mathbb{Z}^4$ Non-Commutative Rigidity (`Theorems Y1–Y3`)**: All Wilson traces, Clover topological densities, and $SU(2)$ Over-Relaxation updates derive exact invariants from Euler's four-square identity over Lipschitz quaternions (`Quat`), matching 4D local gauge (`<1e-8`) and microcanonical OR (`<1e-8` sum / `<1e-13` rel) self-tests.
 2. **Exact $\mathbb{Z}_2$ Center Symmetry (`Theorem Y4`)**: Negating a temporal slice preserves every plaquette (`dS = 0`) while reversing $L \mapsto -L$, cleanly breaking false deconfined-sector trapping at $\beta \ge 2.30$ with zero observable bias.
