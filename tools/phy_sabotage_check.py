@@ -32,13 +32,12 @@ from typing import List
 ROOT = Path(__file__).resolve().parent.parent
 FLOW_TOOLS_DIR = (
     Path(os.environ.get("FLOW_DIR", str(ROOT.parent / "FLOW"))).resolve()
-    / "sdk"
     / "tools"
 )
 if str(FLOW_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(FLOW_TOOLS_DIR))
 
-from flow_sabotage_runner import FlowMutant, run_multifile_sabotage_suite
+from flow_sabotage_runner import FlowMutant, run_domain_sabotage_main
 
 
 def Mutant(
@@ -489,19 +488,14 @@ MUTANTS: List[FlowMutant] = [
 
 
 def main() -> int:
-    assert len(MUTANTS) == 51, f"Expected 51 mutants, got {len(MUTANTS)}"
-    cat_counts: dict[str, int] = {}
-    for m in MUTANTS:
-        cat_counts[m.category] = cat_counts.get(m.category, 0) + 1
-    assert len(cat_counts) == 17 and all(v == 3 for v in cat_counts.values()), cat_counts
-
-    return run_multifile_sabotage_suite(
+    return run_domain_sabotage_main(
+        "phy",
+        MUTANTS,
         repo_root=ROOT,
-        ring0_rel="src/phy_ring0.c",
-        cli_rel="src/phy_cli.c",
         extra_header_rels=("src/phy_cert.h",),
-        mutants=MUTANTS,
         prefix="phy_sab_",
+        expected_total=51,
+        expected_per_category=3,
     )
 
 
