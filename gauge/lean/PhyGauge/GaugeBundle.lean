@@ -18,8 +18,9 @@ namespace PhyGauge.GaugeBundle
 export Flow.FiniteSum (nextIdx prevIdx nextIdx_prevIdx sumPrefix sumFin
   sumPrefix_zero sumFin_zero sumPrefix_add sumFin_add sumPrefix_sub sumFin_sub
   sumPrefix_neg sumFin_neg sumPrefix_const sumFin_const sumPrefix_mul_left
-  sumFin_mul_left sumPrefix_nonneg sumFin_nonneg sumFin_shift_next
-  sumFin_telescoping sumFin_single_hit)
+  sumFin_mul_left sumPrefix_mul_right sumFin_mul_right sumPrefix_nonneg
+  sumFin_nonneg sumFin_shift_next sumFin_telescoping sumFin_single_hit
+  sumPrefix_swap_gen sumFin_swap_gen weighted_cauchy_schwarz)
 
 /-! ## Section 1: Exact Principal-Branch Circle Arithmetic (`(-H, H]`) -/
 
