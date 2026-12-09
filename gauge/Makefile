@@ -9,8 +9,10 @@ FLOW_OLEAN := $(FLOW_LEAN_DIR)/Flow.olean
 LEAN_BUILD := $(BUILD)/lean
 PHYGAUGE_MODS := GaugeBundle ProjectiveBundle YangMillsBundle ConstructiveQFT LatticeBootstrap ColorGaugeBundle FermionBundle GravityBundle NullConeBundle UnifiedBundle QuantumDarwinismBundle
 PHYGAUGE_OLEANS := $(patsubst %,$(LEAN_BUILD)/PhyGauge/%.olean,$(PHYGAUGE_MODS))
+PHYGAUGE_CHECKS := $(patsubst %,$(LEAN_BUILD)/PhyGauge/%.checked,$(PHYGAUGE_MODS))
+JOBS ?= 4
 
-.PHONY: all lean clean
+.PHONY: all lean fast-lean clean
 
 all: lean
 
@@ -65,10 +67,17 @@ $(LEAN_BUILD)/PhyGauge.olean: lean/PhyGauge.lean $(PHYGAUGE_OLEANS)
 	@mkdir -p $(LEAN_BUILD)
 	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
 
+$(LEAN_BUILD)/PhyGauge/%.checked: $(LEAN_BUILD)/PhyGauge/%.olean
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEANCHECKER) PhyGauge.$* && touch $@
+
+$(LEAN_BUILD)/PhyGauge.checked: $(LEAN_BUILD)/PhyGauge.olean $(PHYGAUGE_CHECKS)
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEANCHECKER) PhyGauge && touch $@
+
+fast-lean: $(LEAN_BUILD)/PhyGauge.checked
+	@echo "[PhyGauge] PASS (incremental): 12 modules built (-DwarningAsError=true) & leanchecker verified"
+
 lean: $(LEAN_BUILD)/PhyGauge.olean
-	@for m in $(PHYGAUGE_MODS); do \
-		LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEANCHECKER) PhyGauge.$$m || exit 1; \
-	done
+	@printf '%s\n' $(PHYGAUGE_MODS) | xargs -P $(JOBS) -I {} sh -c 'LEAN_PATH="$(LEAN_BUILD):$(FLOW_LEAN_DIR)" "$(LEANCHECKER)" PhyGauge."$$1" || exit 255' _ {}
 	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEANCHECKER) PhyGauge
 	@echo "[PhyGauge] PASS: 12 modules built (-DwarningAsError=true) & leanchecker verified"
 
