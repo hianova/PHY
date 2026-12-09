@@ -29,6 +29,10 @@ $(BUILD)/lean/Phy/ExactAme46.olean: Phy/ExactAme46.lean $(BUILD)/lean/Phy/Higher
 	@mkdir -p $(BUILD)/lean/Phy
 	LEAN_PATH=$(BUILD)/lean $(LEAN_BIN) -DwarningAsError=true --root=. -o $@ $<
 
+$(BUILD)/lean/Phy/Ame46SparsityHardening.olean: Phy/Ame46SparsityHardening.lean
+	@mkdir -p $(BUILD)/lean/Phy
+	$(LEAN_BIN) -DwarningAsError=true --root=. -o $@ $<
+
 $(BUILD)/lean/Phy.olean: Phy.lean $(FLOW_OLEAN)
 	@mkdir -p $(BUILD)/lean
 	LEAN_PATH=$(BUILD)/lean:$(FLOW_LEAN_DIR) $(LEAN_BIN) -DwarningAsError=true --root=. -o $@ $<
@@ -42,19 +46,22 @@ $(BUILD)/lean/Phy/HigherDimFrontier.checked: $(BUILD)/lean/Phy/HigherDimFrontier
 $(BUILD)/lean/Phy/ExactAme46.checked: $(BUILD)/lean/Phy/ExactAme46.olean
 	LEAN_PATH=$(BUILD)/lean $(LEANCHECKER) Phy.ExactAme46 && touch $@
 
+$(BUILD)/lean/Phy/Ame46SparsityHardening.checked: $(BUILD)/lean/Phy/Ame46SparsityHardening.olean
+	LEAN_PATH=$(BUILD)/lean $(LEANCHECKER) Phy.Ame46SparsityHardening && touch $@
+
 $(BUILD)/lean/Phy.checked: $(BUILD)/lean/Phy.olean
 	LEAN_PATH=$(BUILD)/lean:$(FLOW_LEAN_DIR) $(LEANCHECKER) Phy && touch $@
 
 gauge-fast-lean:
 	$(MAKE) -j$(JOBS) -C gauge fast-lean
 
-fast-lean: $(BUILD)/lean/Phy/Noether.checked $(BUILD)/lean/Phy/HigherDimFrontier.checked $(BUILD)/lean/Phy/ExactAme46.checked $(BUILD)/lean/Phy.checked gauge-fast-lean
-	@echo "[PHY] PASS (incremental): all 16 Lean 4 modules compiled & leanchecker verified"
+fast-lean: $(BUILD)/lean/Phy/Noether.checked $(BUILD)/lean/Phy/HigherDimFrontier.checked $(BUILD)/lean/Phy/ExactAme46.checked $(BUILD)/lean/Phy/Ame46SparsityHardening.checked $(BUILD)/lean/Phy.checked gauge-fast-lean
+	@echo "[PHY] PASS (incremental): all 17 Lean 4 modules compiled & leanchecker verified"
 
-lean: $(BUILD)/lean/Phy/Noether.olean $(BUILD)/lean/Phy/HigherDimFrontier.olean $(BUILD)/lean/Phy/ExactAme46.olean $(BUILD)/lean/Phy.olean
-	@printf '%s\n' "FLOW:$(BUILD)/lean:$(FLOW_LEAN_DIR) Phy.Noether" "PURE:$(BUILD)/lean Phy.HigherDimFrontier" "PURE:$(BUILD)/lean Phy.ExactAme46" "FLOW:$(BUILD)/lean:$(FLOW_LEAN_DIR) Phy" | xargs -P $(JOBS) -n 2 sh -c 'lp=$${1#*:}; LEAN_PATH="$$lp" "$(LEANCHECKER)" "$$2" || exit 255' _
+lean: $(BUILD)/lean/Phy/Noether.olean $(BUILD)/lean/Phy/HigherDimFrontier.olean $(BUILD)/lean/Phy/ExactAme46.olean $(BUILD)/lean/Phy/Ame46SparsityHardening.olean $(BUILD)/lean/Phy.olean
+	@printf '%s\n' "FLOW:$(BUILD)/lean:$(FLOW_LEAN_DIR) Phy.Noether" "PURE:$(BUILD)/lean Phy.HigherDimFrontier" "PURE:$(BUILD)/lean Phy.ExactAme46" "PURE:$(BUILD)/lean Phy.Ame46SparsityHardening" "FLOW:$(BUILD)/lean:$(FLOW_LEAN_DIR) Phy" | xargs -P $(JOBS) -n 2 sh -c 'lp=$${1#*:}; LEAN_PATH="$$lp" "$(LEANCHECKER)" "$$2" || exit 255' _
 	$(MAKE) -j$(JOBS) -C gauge lean
-	@echo "[PHY] PASS: all 16 Lean 4 modules compiled & leanchecker verified"
+	@echo "[PHY] PASS: all 17 Lean 4 modules compiled & leanchecker verified"
 
 test:
 	$(PYTHON) prototypes/phy_proto.py selftest
