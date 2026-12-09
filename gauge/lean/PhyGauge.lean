@@ -11,3 +11,4 @@ import PhyGauge.FermionBundle
 import PhyGauge.GravityBundle
 import PhyGauge.NullConeBundle
 import PhyGauge.UnifiedBundle
+import PhyGauge.QuantumDarwinismBundle

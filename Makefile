@@ -24,16 +24,21 @@ $(BUILD)/lean/Phy/HigherDimFrontier.olean: Phy/HigherDimFrontier.lean
 	@mkdir -p $(BUILD)/lean/Phy
 	$(LEAN_BIN) -DwarningAsError=true --root=. -o $@ $<
 
+$(BUILD)/lean/Phy/ExactAme46.olean: Phy/ExactAme46.lean $(BUILD)/lean/Phy/HigherDimFrontier.olean
+	@mkdir -p $(BUILD)/lean/Phy
+	LEAN_PATH=$(BUILD)/lean $(LEAN_BIN) -DwarningAsError=true --root=. -o $@ $<
+
 $(BUILD)/lean/Phy.olean: Phy.lean $(FLOW_OLEAN)
 	@mkdir -p $(BUILD)/lean
 	LEAN_PATH=$(BUILD)/lean:$(FLOW_LEAN_DIR) $(LEAN_BIN) -DwarningAsError=true --root=. -o $@ $<
 
-lean: $(BUILD)/lean/Phy/Noether.olean $(BUILD)/lean/Phy/HigherDimFrontier.olean $(BUILD)/lean/Phy.olean
+lean: $(BUILD)/lean/Phy/Noether.olean $(BUILD)/lean/Phy/HigherDimFrontier.olean $(BUILD)/lean/Phy/ExactAme46.olean $(BUILD)/lean/Phy.olean
 	LEAN_PATH=$(BUILD)/lean:$(FLOW_LEAN_DIR) $(LEANCHECKER) Phy.Noether
 	LEAN_PATH=$(BUILD)/lean $(LEANCHECKER) Phy.HigherDimFrontier
+	LEAN_PATH=$(BUILD)/lean $(LEANCHECKER) Phy.ExactAme46
 	LEAN_PATH=$(BUILD)/lean:$(FLOW_LEAN_DIR) $(LEANCHECKER) Phy
 	$(MAKE) -C gauge lean
-	@echo "[PHY] PASS: all 14 Lean 4 modules compiled & leanchecker verified"
+	@echo "[PHY] PASS: all 16 Lean 4 modules compiled & leanchecker verified"
 
 test:
 	$(PYTHON) prototypes/phy_proto.py selftest

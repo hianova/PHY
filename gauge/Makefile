@@ -7,7 +7,7 @@ FLOW_DIR := ../../FLOW
 FLOW_LEAN_DIR := $(FLOW_DIR)/build/lean
 FLOW_OLEAN := $(FLOW_LEAN_DIR)/Flow.olean
 LEAN_BUILD := $(BUILD)/lean
-PHYGAUGE_MODS := GaugeBundle ProjectiveBundle YangMillsBundle ConstructiveQFT LatticeBootstrap ColorGaugeBundle FermionBundle GravityBundle NullConeBundle UnifiedBundle
+PHYGAUGE_MODS := GaugeBundle ProjectiveBundle YangMillsBundle ConstructiveQFT LatticeBootstrap ColorGaugeBundle FermionBundle GravityBundle NullConeBundle UnifiedBundle QuantumDarwinismBundle
 PHYGAUGE_OLEANS := $(patsubst %,$(LEAN_BUILD)/PhyGauge/%.olean,$(PHYGAUGE_MODS))
 
 .PHONY: all lean clean
@@ -57,6 +57,10 @@ $(LEAN_BUILD)/PhyGauge/UnifiedBundle.olean: lean/PhyGauge/UnifiedBundle.lean $(L
 	@mkdir -p $(LEAN_BUILD)/PhyGauge
 	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
 
+$(LEAN_BUILD)/PhyGauge/QuantumDarwinismBundle.olean: lean/PhyGauge/QuantumDarwinismBundle.lean $(LEAN_BUILD)/PhyGauge/GravityBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
 $(LEAN_BUILD)/PhyGauge.olean: lean/PhyGauge.lean $(PHYGAUGE_OLEANS)
 	@mkdir -p $(LEAN_BUILD)
 	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
@@ -66,7 +70,7 @@ lean: $(LEAN_BUILD)/PhyGauge.olean
 		LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEANCHECKER) PhyGauge.$$m || exit 1; \
 	done
 	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEANCHECKER) PhyGauge
-	@echo "[PhyGauge] PASS: 11 modules built (-DwarningAsError=true) & leanchecker verified"
+	@echo "[PhyGauge] PASS: 12 modules built (-DwarningAsError=true) & leanchecker verified"
 
 clean:
 	rm -rf $(BUILD)
