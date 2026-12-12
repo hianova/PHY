@@ -7,7 +7,7 @@ FLOW_DIR := ../../FLOW
 FLOW_LEAN_DIR := $(FLOW_DIR)/build/lean
 FLOW_OLEAN := $(FLOW_LEAN_DIR)/Flow.olean
 LEAN_BUILD := $(BUILD)/lean
-PHYGAUGE_MODS := GaugeBundle ProjectiveBundle YangMillsBundle ConstructiveQFT LatticeBootstrap ColorGaugeBundle FermionBundle GravityBundle NullConeBundle UnifiedBundle QuantumDarwinismBundle VacuumFieldBundle
+PHYGAUGE_MODS := GaugeBundle ProjectiveBundle YangMillsBundle ConstructiveQFT LatticeBootstrap ColorGaugeBundle FermionBundle GravityBundle NullConeBundle UnifiedBundle QuantumDarwinismBundle VacuumFieldBundle NonlinearBindingBundle
 PHYGAUGE_OLEANS := $(patsubst %,$(LEAN_BUILD)/PhyGauge/%.olean,$(PHYGAUGE_MODS))
 PHYGAUGE_CHECKS := $(patsubst %,$(LEAN_BUILD)/PhyGauge/%.checked,$(PHYGAUGE_MODS))
 JOBS ?= 4
@@ -67,6 +67,10 @@ $(LEAN_BUILD)/PhyGauge/VacuumFieldBundle.olean: lean/PhyGauge/VacuumFieldBundle.
 	@mkdir -p $(LEAN_BUILD)/PhyGauge
 	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
 
+$(LEAN_BUILD)/PhyGauge/NonlinearBindingBundle.olean: lean/PhyGauge/NonlinearBindingBundle.lean $(LEAN_BUILD)/PhyGauge/VacuumFieldBundle.olean
+	@mkdir -p $(LEAN_BUILD)/PhyGauge
+	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
+
 $(LEAN_BUILD)/PhyGauge.olean: lean/PhyGauge.lean $(PHYGAUGE_OLEANS)
 	@mkdir -p $(LEAN_BUILD)
 	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEAN_BIN) -DwarningAsError=true --root=lean -o $@ $<
@@ -78,12 +82,12 @@ $(LEAN_BUILD)/PhyGauge.checked: $(LEAN_BUILD)/PhyGauge.olean $(PHYGAUGE_CHECKS)
 	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEANCHECKER) PhyGauge && touch $@
 
 fast-lean: $(LEAN_BUILD)/PhyGauge.checked
-	@echo "[PhyGauge] PASS (incremental): 13 modules built (-DwarningAsError=true) & leanchecker verified"
+	@echo "[PhyGauge] PASS (incremental): 14 modules built (-DwarningAsError=true) & leanchecker verified"
 
 lean: $(LEAN_BUILD)/PhyGauge.olean
 	@printf '%s\n' $(PHYGAUGE_MODS) | xargs -P $(JOBS) -I {} sh -c 'LEAN_PATH="$(LEAN_BUILD):$(FLOW_LEAN_DIR)" "$(LEANCHECKER)" PhyGauge."$$1" || exit 255' _ {}
 	LEAN_PATH=$(LEAN_BUILD):$(FLOW_LEAN_DIR) $(LEANCHECKER) PhyGauge
-	@echo "[PhyGauge] PASS: 13 modules built (-DwarningAsError=true) & leanchecker verified"
+	@echo "[PhyGauge] PASS: 14 modules built (-DwarningAsError=true) & leanchecker verified"
 
 clean:
 	rm -rf $(BUILD)

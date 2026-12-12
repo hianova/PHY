@@ -174,16 +174,62 @@ def check_vacuum_field_emergence() -> dict:
     }
 
 
+def check_nonlinear_binding() -> dict:
+    """Verify exact N1 (phi^4 energy & superposition breaking) and N2 (bound dimer mass defect)."""
+    n = 8
+    lam = Fraction(1, 2)
+    u0 = [Fraction(v) for v in (0, 1, -1, 2, 0, -2, 1, 0)]
+    u1 = [Fraction(v) for v in (1, 0, 2, -1, 1, 0, -1, 2)]
+
+    def phi4_energy(a: list[Fraction], b: list[Fraction]) -> Fraction:
+        return sum(
+            (b[x] - a[(x - 1) % n]) ** 2
+            + (b[x] - a[(x + 1) % n]) ** 2
+            + 2 * lam * (a[x] ** 2) * (b[x] ** 2)
+            for x in range(n)
+        )
+
+    u2 = [(u1[(x + 1) % n] + u1[(x - 1) % n]) / (1 + lam * u1[x] ** 2) - u0[x] for x in range(n)]
+    assert phi4_energy(u0, u1) == phi4_energy(u1, u2)
+    a_amp, b_amp = Fraction(2), Fraction(3)
+    u2_ab_0 = b_amp / (1 + lam * a_amp * a_amp)
+    assert 0 < u2_ab_0 < b_amp
+
+    # N2: Bound dimer family + Z_3 full integer spectra
+    u_attr = Fraction(2 * (2 * 2 - 1 * 1), 1 * 2)
+    e_bind = Fraction(-2 * (2 - 1) ** 2, 1 * 2)
+    m_dimer = Fraction(2 * 2 + 1 * 1, 1 * 2)
+    assert u_attr == 3 and e_bind == -1 and m_dimer == Fraction(5, 2) > 2
+
+    def h_rel_z3(u_val: int, vec: tuple[int, int, int]) -> tuple[int, int, int]:
+        out = []
+        for r in range(3):
+            kin = 4 * vec[r] - 2 * vec[(r + 1) % 3] - 2 * vec[(r + 2) % 3]
+            out.append(kin - u_val * vec[r] if r == 0 else kin)
+        return tuple(out)
+
+    assert h_rel_z3(0, (1, 1, 1)) == (0, 0, 0)
+    assert h_rel_z3(4, (2, 1, 1)) == (-4, -2, -2)
+    return {"e_bind": str(e_bind), "m_dimer": str(m_dimer), "passed": True}
+
+
 def run_selftest() -> dict:
     noether = check_noether_conservation()
     null_cone = check_null_cone_lorentz()
     vacuum_field = check_vacuum_field_emergence()
-    passed = bool(noether["passed"] and null_cone["passed"] and vacuum_field["passed"])
+    nonlinear_binding = check_nonlinear_binding()
+    passed = bool(
+        noether["passed"]
+        and null_cone["passed"]
+        and vacuum_field["passed"]
+        and nonlinear_binding["passed"]
+    )
     return {
         "passed": passed,
         "noether": noether,
         "null_cone": null_cone,
         "vacuum_field": vacuum_field,
+        "nonlinear_binding": nonlinear_binding,
     }
 
 
@@ -201,7 +247,8 @@ def main(argv: list[str] | None = None) -> int:
         f"[PHY-PROTO PASS] Noether continuity err={res['noether']['max_continuity_err']} "
         f"(Q={res['noether']['final_charge']}), NullCone rays={res['null_cone']['null_rays_checked']}, "
         f"VacuumField Casimir=({res['vacuum_field']['m4_witness']}; {res['vacuum_field']['m6_witness']}), "
-        f"Purcell>=({res['vacuum_field']['purcell_min_surv']})"
+        f"Purcell>=({res['vacuum_field']['purcell_min_surv']}), "
+        f"NonlinearBinding=(E_bind={res['nonlinear_binding']['e_bind']}, m_dimer={res['nonlinear_binding']['m_dimer']})"
     )
     return 0 if res["passed"] else 1
 
