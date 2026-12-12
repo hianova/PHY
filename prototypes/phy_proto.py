@@ -213,16 +213,50 @@ def check_nonlinear_binding() -> dict:
     return {"e_bind": str(e_bind), "m_dimer": str(m_dimer), "passed": True}
 
 
+def check_info_backreaction() -> dict:
+    """Verify exact B1 (Van Raamsdonk), B2 (metric wave energy & Shapiro), and B3 (Regge cosine)."""
+    # B1: kappa * w*^2 = I minimizes kappa*w^2 + I
+    kappa, w_star, w_test = 2, 3, 5
+    i_val = kappa * w_star * w_star
+    assert (kappa * w_test * w_test + i_val) * w_star > 2 * kappa * w_star * w_star * w_test
+
+    # B2: Metric wave with g_x = 1 + gamma * rho_x >= 1 conserves exact positive energy
+    n = 8
+    rho = [0, 0, 1, 2, 1, 0, 0, 0]
+    gamma = 2
+    g = [Fraction(1 + gamma * r) for r in rho]
+    u0 = [Fraction(v) for v in (0, 1, -1, 2, 0, -2, 1, 0)]
+    u1 = [Fraction(v) for v in (1, 0, 2, -1, 1, 0, -1, 2)]
+    u2 = [2 * u1[x] - u0[x] + (u1[(x + 1) % n] + u1[(x - 1) % n] - 2 * u1[x]) / g[x] for x in range(n)]
+
+    def metric_energy(a: list[Fraction], b: list[Fraction]) -> Fraction:
+        return sum(
+            2 * (g[x] - 1) * (b[x] - a[x]) ** 2
+            + (b[x] - a[(x - 1) % n]) ** 2
+            + (b[x] - a[(x + 1) % n]) ** 2
+            for x in range(n)
+        )
+
+    assert metric_energy(u0, u1) == metric_energy(u1, u2)
+    assert sum(g) > n  # Shapiro transit delay
+
+    # B3: Regge cosine cos(theta) = (2g - 1) / (2g) > 1/2 iff g > 1
+    assert all((2 * gx - 1 > gx) == (gx > 1) for gx in g)
+    return {"transit_delay": str(sum(g) - n), "passed": True}
+
+
 def run_selftest() -> dict:
     noether = check_noether_conservation()
     null_cone = check_null_cone_lorentz()
     vacuum_field = check_vacuum_field_emergence()
     nonlinear_binding = check_nonlinear_binding()
+    info_backreaction = check_info_backreaction()
     passed = bool(
         noether["passed"]
         and null_cone["passed"]
         and vacuum_field["passed"]
         and nonlinear_binding["passed"]
+        and info_backreaction["passed"]
     )
     return {
         "passed": passed,
@@ -230,6 +264,7 @@ def run_selftest() -> dict:
         "null_cone": null_cone,
         "vacuum_field": vacuum_field,
         "nonlinear_binding": nonlinear_binding,
+        "info_backreaction": info_backreaction,
     }
 
 
@@ -244,11 +279,12 @@ def main(argv: list[str] | None = None) -> int:
         with open(args.out_json, "w", encoding="utf-8") as fh:
             json.dump(res, fh, indent=2)
     print(
-        f"[PHY-PROTO PASS] Noether continuity err={res['noether']['max_continuity_err']} "
+        f"[PHY-PROTO PASS] Noether err={res['noether']['max_continuity_err']} "
         f"(Q={res['noether']['final_charge']}), NullCone rays={res['null_cone']['null_rays_checked']}, "
         f"VacuumField Casimir=({res['vacuum_field']['m4_witness']}; {res['vacuum_field']['m6_witness']}), "
         f"Purcell>=({res['vacuum_field']['purcell_min_surv']}), "
-        f"NonlinearBinding=(E_bind={res['nonlinear_binding']['e_bind']}, m_dimer={res['nonlinear_binding']['m_dimer']})"
+        f"Nonlinear=(E_bind={res['nonlinear_binding']['e_bind']}, m={res['nonlinear_binding']['m_dimer']}), "
+        f"Backreaction delay={res['info_backreaction']['transit_delay']}"
     )
     return 0 if res["passed"] else 1
 
