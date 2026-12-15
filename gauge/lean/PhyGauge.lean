@@ -15,3 +15,4 @@ import PhyGauge.QuantumDarwinismBundle
 import PhyGauge.VacuumFieldBundle
 import PhyGauge.NonlinearBindingBundle
 import PhyGauge.InfoBackreactionBundle
+import PhyGauge.OntologicalFrontierBundle
